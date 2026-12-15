@@ -12,7 +12,7 @@ Course project for Machine Learning for Public Policy (PPHA 30545) at the Univer
 3. Tune a support vector machine over 4 kernels × 4 values of C (16 settings) with 5-fold cross-validation
 4. Impute flexible work into the voting data
 5. Regress voting on imputed flexible work, age, age² and sex (linear probability model)
-6. Correct the coefficient for misclassification by dividing by M(a, b), the attenuation factor of Aigner (1973) for a binary regressor mislabeled at the same rate in both directions (a = share imputed as flexible, b = the SVM's CV error)
+6. Correct the coefficient for misclassification bias following Lewbel (2007): divide it by the scaling factor M(a, b), where a is the share imputed as flexible and b is the SVM's CV error
 
 ## Results
 
@@ -30,7 +30,9 @@ The correction makes the estimate larger, but it is probably still overstated. T
 
 The full analysis is in [`Flexible_Work_Voting_SVM.ipynb`](Flexible_Work_Voting_SVM.ipynb).
 
-## Reference
+## References
+
+Lewbel, A. (2007). Estimation of average treatment effects with misclassification. *Econometrica*, 75(2), 537–551. https://doi.org/10.1111/j.1468-0262.2006.00756.x
 
 Aigner, D. J. (1973). Regression with a binary independent variable subject to errors of observation. *Journal of Econometrics*, 1(1), 49–59.
 
