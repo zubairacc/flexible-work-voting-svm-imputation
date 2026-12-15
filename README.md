@@ -4,7 +4,7 @@ Course project for Machine Learning for Public Policy (PPHA 30545) at the Univer
 
 **Question:** Is having flexible work hours associated with being more likely to vote? No single survey asks both questions, so answering it takes data fusion: predict flexible work for the people in a voting survey, then correct the regression for the errors in that prediction.
 
-**Data:** Two teaching datasets built on Current Population Survey supplements (Voting and Registration; Work Schedules), 5,000 people each. Each person has either the voting variable or the work variable, never both. Shared predictors: age, sex, race, Hispanic origin, citizenship and education. The course describes these as semi-synthetic datasets created for teaching, so the size of the effect is illustrative; the method is the point.
+**Data:** Two teaching datasets built on Current Population Survey supplements (Voting and Registration; Work Schedules), 5,000 people each. Each person has either the voting variable or the work variable, never both. Shared predictors: age, sex, race, Hispanic origin, citizenship and education. The data are semi-synthetic, built for teaching, so the size of the effect is illustrative; the method is the point.
 
 **Approach:**
 1. Align categories that appear in only one file (citizenship, race) and one-hot encode
