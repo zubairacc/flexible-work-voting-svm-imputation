@@ -12,7 +12,7 @@ Course project for Machine Learning for Public Policy (PPHA 30545) at the Univer
 3. Tune a support vector machine over 4 kernels × 4 values of C (16 settings) with 5-fold cross-validation
 4. Impute flexible work into the voting data
 5. Regress voting on imputed flexible work, age, age² and sex (linear probability model)
-6. Correct the coefficient for misclassification with the scaling factor M(a, b)
+6. Correct the coefficient for misclassification by dividing by M(a, b), the attenuation factor of Aigner (1973) for a binary regressor mislabeled at the same rate in both directions (a = share imputed as flexible, b = the SVM's CV error)
 
 ## Results
 
@@ -29,6 +29,10 @@ C = 5 and C = 10 tie with a linear kernel; I chose C = 5 as the less strict mode
 The correction makes the estimate larger, but it is probably still overstated. The imputation errors are not random, because flexible work was predicted from the same demographics that enter the regression. And education, which predicts both flexible work and voting, is left out of the regression, so the imputed work variable absorbs part of its effect.
 
 The full analysis is in [`Flexible_Work_Voting_SVM.ipynb`](Flexible_Work_Voting_SVM.ipynb).
+
+## Reference
+
+Aigner, D. J. (1973). Regression with a binary independent variable subject to errors of observation. *Journal of Econometrics*, 1(1), 49–59.
 
 ## Running it
 
